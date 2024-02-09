@@ -1,0 +1,155 @@
+package taskManagementSystem;
+import java.util.ArrayList;
+import java.util.List;
+public class Tasksystem {
+private int id;
+private String name;
+private String description;
+
+//Constructor with mandatory fields
+public Tasksystem(int id, String name) {
+	this.id= id;
+	this.name= name;
+}
+// constructor with all fields
+public Tasksystem(int id, String name, String description ) {
+	this.id = id ;
+	this.name = name;
+	this.description= description;
+	
+	
+}
+
+// getter
+public int getid() {
+	return id; 
+}
+
+public String getName() {
+	return name;
+}
+public String description() {
+	return description;
+	
+
+}
+// textual representation 
+@override
+public String toString() {
+	return "Task ID: " + id + " Name :" + name + ", Description: " + 
+description;
+}
+		
+}
+class TaskManager {
+	private List<Task> tasks ;
+	
+	public TaskManger() {
+		task = new ArrayList<>();
+	}
+	public booolean addTask(Task task) {
+		for(Taskts t : tasks) {
+			if (t.getId() ==
+					task.getId()) {
+				return false;// Tasks with same id already exists
+			}
+			
+			}
+		tasks.add(task);
+		returns true;
+	}
+	public boolean removeTask(int taskId) {
+		for (Tak task : tasks )
+		{
+			if (task.getId() == takdId)
+				
+				tasks.remove(task);
+			return true;
+			//Task removed successfully
+		}
+	}
+	return false;
+	//Tasks with giveid not found 
+}
+public int getSize() {
+	return task.size();
+}
+public List<Task> getAllTasks() {
+	return tasks;
+}
+}
+import java.util.Scanner		}
+public class Main {
+	public static void main(String[]args) {
+		
+	private static void
+	displayTasks(TaskManager taskManger) {
+		List<Task> tasks =
+				taskmanger.getAllTasks();
+		if (task.isEmpty())
+		{
+			System.out.println("No tasks found.");
+		}
+		else {
+			System.out.println("Current tasks:");
+			for (Task task : task) {
+				System.out.println(task);
+			}
+		}
+	}
+	private static void addTask(Scanner scanner, TaskManager taskManager) {
+		System.out.println("Enter task id:  ");
+		int id = scanner.nextInt();
+		//consume new line character
+		System.out.println("Enter task name: ");
+		String name = 
+				scanner.nextLine();
+		System.out.println("Enter task description(optional): ");
+		String description= scan.nextLine();
+		
+		Task newTask = new Task(id, name, description);
+		boolean added =
+				taskManager.addTask(newTask);
+		if (added)
+		{
+			System.out.println("Task added succsessfully.");
+		} else {
+			System.out.println("Failed to add task. Task with the same ID already exists.");
+		}
+	}
+	private static void
+	removeTask(Scanner scanner, TaskManager taskManager) {
+		System.out.println("Enter ID of the task to remove: ");
+		int taskid = scanner.nextInt();
+		boolean removed = 
+				taskManager.removeTask(taskId);
+		if(removed) {
+			System.out.println("Task removed successfully.");
+		} else {
+			System.out.println("Failed to remove task. Task with given Id not found.");
+				
+						
+					}
+					
+				}
+}
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+		
+	
+	
+
+
+
+
+
+
