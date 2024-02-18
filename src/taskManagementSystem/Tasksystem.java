@@ -23,7 +23,7 @@ public Tasksystem() {
 	// TODO Auto-generated constructor stub
 }
 // getter
-public int getid() {
+public int getId() {
 	return id; 
 }
 
@@ -34,6 +34,10 @@ public String description() {
 	return description;
 	
 
+}
+public String getTaskInfo() { return "Task Id: " + id + "Name: " + name + ", Description" + 
+(description !=null ? description : "None");
+		
 }
 // textual representation 
 public List<Tasksystem> getAllTasks() {
