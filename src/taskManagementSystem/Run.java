@@ -99,14 +99,17 @@ public class Run {
 				}
 				break;
 			case 6:
-				System.out.println("Exiting the programme. Goodbvye!");
+				System.out.println("Exiting the programme. Goodbye!");
 				break;
 				default:
 					System.out.println("Invalid choice. Please choose again.");
 			}
 		}
 				scanner.close();
+				taskManager.saveTaskToFile();
+	}
 				
+
 				
 				
 				
@@ -135,7 +138,7 @@ public class Run {
 				}
 						
 						
-}
+
 	
 
 			

@@ -1,7 +1,7 @@
 package taskManagementSystem;
 
 
-public class WorkTask extends Tasksystem{
+public class WorkTask extends Tasksystem implements Remindable{
 	//constructor
 	public WorkTask(int id, String name, String description) {
 		super(id, name, description);
@@ -11,9 +11,11 @@ public class WorkTask extends Tasksystem{
 		return "Work Task: " + super.getTaskInfo();
 	}
 
-
+	@Override
+	public void remindUser() {
+		System.out.println("Reminder: Work task - " + getName());
 		
 		
-	
+	}
 }
 

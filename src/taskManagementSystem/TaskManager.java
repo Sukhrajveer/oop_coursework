@@ -1,8 +1,16 @@
 package taskManagementSystem;
 
+import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class TaskManager extends ArrayList<Tasksystem> {
+	private static final String FILE_NAME = "this.txt";
+
 	//method to add new task
 	public boolean addTask(Tasksystem newTask) {
 		for (Tasksystem task: this) {
@@ -23,9 +31,109 @@ public class TaskManager extends ArrayList<Tasksystem> {
 		}
 	}
 		return false;//task with given id not found
-			
 	}
+		public void printAlltaskreminder() {
+			System.out.println("All current tasks:");
+			for (Tasksystem task : this ) {
+				System.out.println(task.getTaskInfo());
+				if (task instanceof Remindable) {
+					((Remindable)task).remindUser();
+				}
+			}
+		}
+
+
+public void loadTaskFromFile() {
+	this.clear();//clear existing task before loading new file
+	try (Scanner scanner = new Scanner(new FileReader(FILE_NAME))) {
+		while
+			(scanner.hasNextLine()) {
+			String line =
+					scanner.nextLine();
+			Scanner lineScanner =
+					new Scanner(line).useDelimiter(",");
+			String type =
+					lineScanner.next();
+			int id =
+					lineScanner.nextInt();
+			String name =
+					lineScanner.next();
+			String description =
+					lineScanner.next();
+			Tasksystem task;
+			if 
+			(type.equals("Personal Task")) {
+				task = new 
+						PersonalTask(id,name,description); 
+				}else if 
+			(type.equals("WorkTask")) {
+					task = new
+							WorkTask(id,name,description);
+				}else if
+			(type.equals("TeamWorkTask")) {
+					String teamName =
+							lineScanner.next();
+					task = new
+							TeamWorkTask(id,name,description,teamName);
+				} else {
+					throw new
+					IllegalArgumentException("Invalid task type: " + type);
+				}
+					this.add(task);
+					lineScanner.close();
+		}
+	} catch (FileNotFoundException e) {
+		System.err.println("Tasks file not found: " + e.getMessage());
+	}
+}		
+					public void saveTaskToFile() {
+						try (BufferedWriter writer = new BufferedWriter(new
+								FileWriter(FILE_NAME))) {
+							for ( Tasksystem task : this) {
+								if (task instanceof PersonalTask) {
+									writer.write("Personal Task," + task.getId() + 
+											"," + task.getName() + "," + task.description() + "/n" );
+								}else if (task instanceof WorkTask) {
+									
+									writer.write("WorkTask," + task.getId() + 
+											"," + task.getName() + "," + task.description() + "/n" );
+					}else if (task instanceof TeamWorkTask) {
+						TeamWorkTask teamWorkTask = (TeamWorkTask) task;
+						
+						writer.write("TeamWorkTask," + task.getId() + 
+								"," + task.getName() + "," + task.description() + "," + 
+								TeamWorkTask.getTeamName() + "/n" );
+					}
+								writer.close();
+							}
+							
+						}catch (IOException e) {
+							System.err.println("Error saving task to file: " + e.getMessage());
+			
+						
+				
+			}
+		}
 }
+		
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
