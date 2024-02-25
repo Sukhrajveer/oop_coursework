@@ -41,7 +41,10 @@ public class TaskManager extends ArrayList<Tasksystem> {
 				}
 			}
 		}
-
+		public int GetSize()
+		{
+			return this.size();
+		}
 
 public void loadTaskFromFile() {
 	this.clear();//clear existing task before loading new file
@@ -50,37 +53,37 @@ public void loadTaskFromFile() {
 			(scanner.hasNextLine()) {
 			String line =
 					scanner.nextLine();
-			Scanner lineScanner =
-					new Scanner(line).useDelimiter(",");
-			String type =
-					lineScanner.next();
+			Scanner lineScan =
+					new Scanner(line);
+			String tasks =
+					lineScan.next();
 			int id =
-					lineScanner.nextInt();
+					lineScan.nextInt();
 			String name =
-					lineScanner.next();
+					lineScan.next();
 			String description =
-					lineScanner.next();
+					lineScan.next();
 			Tasksystem task;
 			if 
-			(type.equals("Personal Task")) {
+			(tasks.equals("Personal Task")) {
 				task = new 
 						PersonalTask(id,name,description); 
 				}else if 
-			(type.equals("WorkTask")) {
+			(tasks.equals("WorkTask")) {
 					task = new
 							WorkTask(id,name,description);
 				}else if
-			(type.equals("TeamWorkTask")) {
+			(tasks.equals("TeamWorkTask")) {
 					String teamName =
-							lineScanner.next();
+							lineScan.next();
 					task = new
 							TeamWorkTask(id,name,description,teamName);
 				} else {
 					throw new
-					IllegalArgumentException("Invalid task type: " + type);
+					IllegalArgumentException("Invalid task type: " + tasks);
 				}
 					this.add(task);
-					lineScanner.close();
+					lineScan.close();
 		}
 	} catch (FileNotFoundException e) {
 		System.err.println("Tasks file not found: " + e.getMessage());

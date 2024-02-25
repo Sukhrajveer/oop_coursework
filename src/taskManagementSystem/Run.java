@@ -13,12 +13,12 @@ public class Run {
 		System.out.println("2. Add a new personal task");
 		System.out.println("3. Add a new work task");
 		System.out.println("4. Add anew teamwork task");
-		System.out.println("5.Remove an existing task");
-		System.out.println("6.Exit the programme");
+		System.out.println("5. Remove an existing task");
+		System.out.println("6. Exit the programme");
 		
 		int choice = 0 ;
 		while (choice != 6) {
-			System.out.println("Enter you choice: ");
+			System.out.println("Enter your choice: ");
 			choice = scanner.nextInt();
 			scanner.nextLine();//consume new line
 			switch (choice) {
