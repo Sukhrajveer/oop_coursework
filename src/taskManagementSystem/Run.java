@@ -12,7 +12,7 @@ public class Run {
 		System.out.println("1. Show all current tasks");
 		System.out.println("2. Add a new personal task");
 		System.out.println("3. Add a new work task");
-		System.out.println("4. Add anew teamwork task");
+		System.out.println("4. Add a new teamwork task");
 		System.out.println("5. Remove an existing task");
 		System.out.println("6. Exit the programme");
 		
@@ -20,7 +20,7 @@ public class Run {
 		while (choice != 6) {
 			System.out.println("Enter your choice: ");
 			choice = scanner.nextInt();
-			scanner.nextLine();//consume new line
+			scanner.nextLine();//Consume new line
 			switch (choice) {
 			case 1:
 				if 
@@ -36,7 +36,7 @@ public class Run {
 			case 2:
 				System.out.println("Enter task ID:");
 				int personalID = scanner.nextInt();
-				scanner.nextLine();//consume new line
+				scanner.nextLine();//Consume new line
 				System.out.println("Enter task name:");
 				String personalName = scanner.nextLine();
 				System.out.println("Enter task description (optional): ");
@@ -54,7 +54,7 @@ public class Run {
 			case 3:
 				System.out.println("Enter task ID: ");
 				int workID = scanner.nextInt();
-				scanner.nextLine();// consume new line
+				scanner.nextLine();// Consume new line
 				System.out.println("Enter task name: ");
 				String workName = scanner.nextLine();
 				System.out.println("Enter task description (optional): ");
@@ -86,8 +86,10 @@ public class Run {
 					System.out.println("Teamwork task added successfulluy.");
 				} else {
 					System.out.println("Task with the same Id aleready exists.Teamwork task not added");
-					
+				
 				}
+				break;
+			case 5 :
 				System.out.println("Enter task Id to remove:");
 				int removeTaskId = scanner.nextInt();
 				scanner.nextLine();//consume new line

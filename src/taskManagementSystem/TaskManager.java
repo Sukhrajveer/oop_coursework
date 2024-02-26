@@ -24,7 +24,7 @@ public class TaskManager extends ArrayList<Tasksystem> {
 			}
 	//method to remove ad task by id
 	public boolean removeTask(int taskId) {
-		for(Tasksystem task: this) {
+		for(Tasksystem task: this) {//check if task id and entered user matches the task id in the address
 			if (task.getId() == taskId) {
 				return
 						super.remove(task); //task removed successfully
@@ -37,18 +37,18 @@ public class TaskManager extends ArrayList<Tasksystem> {
 			for (Tasksystem task : this ) {
 				System.out.println(task.getTaskInfo());
 				if (task instanceof Remindable) {
-					((Remindable)task).remindUser();
+					((Remindable)task).remindUser();//Print out reminders
 				}
 			}
 		}
 		public int GetSize()
-		{
+		{//return the size of the arraylist
 			return this.size();
 		}
 
 public void loadTaskFromFile() {
 	this.clear();//clear existing task before loading new file
-	try (Scanner scanner = new Scanner(new FileReader(FILE_NAME))) {
+	try (Scanner scanner = new Scanner(new FileReader("task.txt"))) {
 		while
 			(scanner.hasNextLine()) {
 			String line =
@@ -63,7 +63,7 @@ public void loadTaskFromFile() {
 					lineScan.next();
 			String description =
 					lineScan.next();
-			Tasksystem task;
+			Tasksystem task = null;
 			if 
 			(tasks.equals("Personal Task")) {
 				task = new 
@@ -79,8 +79,8 @@ public void loadTaskFromFile() {
 					task = new
 							TeamWorkTask(id,name,description,teamName);
 				} else {
-					throw new
-					IllegalArgumentException("Invalid task type: " + tasks);
+					
+					System.err.println("Invalid task type: " + tasks);
 				}
 					this.add(task);
 					lineScan.close();
@@ -89,15 +89,17 @@ public void loadTaskFromFile() {
 		System.err.println("Tasks file not found: " + e.getMessage());
 	}
 }		
-					public void saveTaskToFile() {
+	public void saveTaskToFile() {
+		//Create a text file
 						try (BufferedWriter writer = new BufferedWriter(new
 								FileWriter(FILE_NAME))) {
 							for ( Tasksystem task : this) {
+								//if the task is personal
 								if (task instanceof PersonalTask) {
 									writer.write("Personal Task," + task.getId() + 
 											"," + task.getName() + "," + task.description() + "/n" );
 								}else if (task instanceof WorkTask) {
-									
+									//if the task is work task
 									writer.write("WorkTask," + task.getId() + 
 											"," + task.getName() + "," + task.description() + "/n" );
 					}else if (task instanceof TeamWorkTask) {
@@ -116,7 +118,10 @@ public void loadTaskFromFile() {
 						
 				
 			}
+						
+						
 		}
+	
 }
 		
 	

@@ -1,6 +1,6 @@
 package taskManagementSystem;
 import java.util.List;
-public class Tasksystem {
+abstract public class Tasksystem {
 private int id;
 private String name;
 private String description;
@@ -22,19 +22,21 @@ public Tasksystem(int id, String name, String description ) {
 public Tasksystem() {
 	// TODO Auto-generated constructor stub
 }
-// getter
+// getter to return id 
 public int getId() {
 	return id; 
 }
-
+//getter to return name
 public String getName() {
 	return name;
 }
+//getter to return description
 public String description() {
 	return description;
 	
 
 }
+//getter to return name, task, id and description
 public String getTaskInfo() { return "Task Id: " + id + "Name: " + name + ", Description" + 
 (description !=null ? description : "None");
 		
